@@ -1,20 +1,13 @@
 #!/usr/bin/python
 
-import logging
-import os
 import time
 
 from flask import Flask, request
 
-app = Flask(__name__)
+from logging_config import setup_logging
 
-# Log to stdout (Docker/K8s friendly). Override with LOG_LEVEL=DEBUG|INFO|WARNING|ERROR.
-LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
-logging.basicConfig(
-    level=getattr(logging, LOG_LEVEL, logging.INFO),
-    format="%(asctime)s %(levelname)s %(name)s %(message)s",
-)
-logger = logging.getLogger("hello-world-python")
+app = Flask(__name__)
+logger = setup_logging("hello-world-python")
 
 START = time.time()
 
